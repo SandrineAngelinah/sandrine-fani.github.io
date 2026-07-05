@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sandrine Fanirimaharavo — Cybersecurity</title>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --bg:#06030f;--bg2:#0d0820;--bg3:#130d2e;--border:#2d1a5e;
+  --violet:#7c3aed;--violet-light:#a855f7;--violet-dim:#4c1d95;
+  --cyan:#22d3ee;--cyan-dim:#0891b2;--pink:#e879f9;
+  --text:#ede9fe;--text2:#a78bfa;--text3:#6d4baa;
+  --mono:'JetBrains Mono',monospace;--sans:'Inter',sans-serif;
+}
+body{background:var(--bg);color:var(--text);font-family:var(--sans);font-size:15px;line-height:1.6;overflow-x:hidden}
+.orb{position:fixed;border-radius:50%;pointer-events:none;z-index:0;filter:blur(80px);opacity:0.18}
+.orb1{width:500px;height:500px;background:#7c3aed;top:-150px;left:-150px}
+.orb2{width:400px;height:400px;background:#22d3ee;bottom:-100px;right:-100px}
+.orb3{width:300px;height:300px;background:#e879f9;top:40%;left:60%}
+nav{position:sticky;top:0;z-index:100;background:rgba(6,3,15,0.9);backdrop-filter:blur(16px);border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;padding:0 2.5rem;height:58px;}
+.nav-brand{font-family:var(--mono);font-size:13px;background:linear-gradient(90deg,var(--violet-light),var(--cyan));-webkit-background-clip:text;-webkit-text-fill-color:transparent;letter-spacing:1px}
+.nav-links{display:flex;gap:1.8rem}
+.nav-links a{font-family:var(--mono);font-size:12px;color:var(--text3);text-decoration:none;letter-spacing:1px;transition:color 0.2s}
+.nav-links a:hover{color:var(--violet-light)}
+.hero{min-height:88vh;position:relative;z-index:1;display:flex;flex-direction:column;justify-content:center;padding:5rem 3rem;overflow:hidden}
+.hero-grid{position:absolute;inset:0;background-image:linear-gradient(rgba(124,58,237,0.08) 1px,transparent 1px),linear-gradient(90deg,rgba(124,58,237,0.08) 1px,transparent 1px);background-size:48px 48px}
+.hero-portal{position:absolute;right:-80px;top:50%;transform:translateY(-50%);width:500px;height:500px;border-radius:50%;border:1px solid rgba(124,58,237,0.2);box-shadow:0 0 60px rgba(124,58,237,0.12),inset 0 0 60px rgba(124,58,237,0.06)}
+.hero-portal::before{content:'';position:absolute;inset:20px;border-radius:50%;border:1px solid rgba(34,211,238,0.15)}
+.hero-portal::after{content:'';position:absolute;inset:40px;border-radius:50%;border:1px solid rgba(232,121,249,0.1)}
+.hero-content{position:relative;z-index:2;max-width:680px}
+.hero-eyebrow{font-family:var(--mono);font-size:11px;letter-spacing:3px;color:var(--cyan);margin-bottom:1.5rem;display:flex;align-items:center;gap:10px}
+.hero-eyebrow::before{content:'';display:block;width:30px;height:1px;background:var(--cyan);opacity:0.5}
+.hero h1{font-family:var(--mono);font-size:clamp(28px,4.5vw,50px);font-weight:600;color:#fff;line-height:1.1;margin-bottom:0.4rem}
+.hero h1 .violet{background:linear-gradient(90deg,var(--violet-light),var(--pink));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.hero-sub{font-family:var(--mono);font-size:13px;color:var(--text2);margin-bottom:1.5rem;letter-spacing:0.5px}
+.hero-desc{font-size:15px;color:#c4b5fd;line-height:1.85;max-width:540px;margin-bottom:2rem}
+.hero-badges{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:2.5rem}
+.badge{font-family:var(--mono);font-size:10px;letter-spacing:1px;padding:5px 12px;border-radius:2px;border:1px solid rgba(124,58,237,0.3);color:var(--text2);background:rgba(124,58,237,0.08)}
+.badge.hot{border-color:rgba(232,121,249,0.4);color:var(--pink);background:rgba(232,121,249,0.08)}
+.hero-ctas{display:flex;gap:12px;flex-wrap:wrap}
+.btn-v{font-family:var(--mono);font-size:12px;letter-spacing:1px;padding:11px 22px;border-radius:3px;background:linear-gradient(135deg,var(--violet),var(--violet-dim));color:#fff;border:none;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:8px;transition:opacity 0.2s}
+.btn-v:hover{opacity:0.85}
+.btn-o{font-family:var(--mono);font-size:12px;letter-spacing:1px;padding:11px 22px;border-radius:3px;background:transparent;color:var(--cyan);border:1px solid rgba(34,211,238,0.35);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:8px;transition:background 0.2s}
+.btn-o:hover{background:rgba(34,211,238,0.07)}
+section{position:relative;z-index:1;padding:4.5rem 3rem;border-top:1px solid var(--border)}
+.sec-label{font-family:var(--mono);font-size:10px;letter-spacing:3px;color:var(--cyan);margin-bottom:6px}
+.sec-title{font-family:var(--mono);font-size:24px;font-weight:600;margin-bottom:2.5rem;background:linear-gradient(90deg,#fff,var(--violet-light));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.about-grid{display:grid;grid-template-columns:1.2fr 0.8fr;gap:2.5rem;align-items:start}
+.about-text{color:#c4b5fd;line-height:1.9;font-size:15px}
+.about-text p{margin-bottom:1.1rem}
+.about-stats{display:flex;flex-direction:column;gap:10px}
+.stat{background:var(--bg2);border:1px solid var(--border);border-radius:4px;padding:14px 18px;display:flex;align-items:center;justify-content:space-between;transition:border-color 0.2s}
+.stat:hover{border-color:rgba(124,58,237,0.5)}
+.stat-k{font-family:var(--mono);font-size:11px;color:var(--text3);letter-spacing:1px}
+.stat-v{font-family:var(--mono);font-size:14px;font-weight:600;color:var(--violet-light)}
+.stat-v.green{color:#34d399}
+.skills-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px}
+.sk-card{background:var(--bg2);border:1px solid var(--border);border-radius:5px;padding:20px;transition:border-color 0.2s,transform 0.2s;position:relative;overflow:hidden}
+.sk-card::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,var(--violet),var(--cyan),var(--pink));opacity:0;transition:opacity 0.2s}
+.sk-card:hover{border-color:rgba(124,58,237,0.5);transform:translateY(-2px)}
+.sk-card:hover::before{opacity:1}
+.sk-icon{font-size:20px;margin-bottom:10px}
+.sk-name{font-family:var(--mono);font-size:12px;font-weight:600;color:var(--violet-light);margin-bottom:10px;letter-spacing:0.5px}
+.sk-tags{display:flex;flex-wrap:wrap;gap:6px}
+.sk-tag{font-family:var(--mono);font-size:10px;padding:3px 8px;border-radius:2px;background:rgba(124,58,237,0.1);border:1px solid rgba(124,58,237,0.25);color:var(--text2)}
+.proj-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:18px}
+.proj-card{background:var(--bg2);border:1px solid var(--border);border-radius:5px;padding:22px;position:relative;overflow:hidden;transition:border-color 0.2s,transform 0.2s}
+.proj-card:hover{border-color:rgba(168,85,247,0.5);transform:translateY(-3px)}
+.proj-glow{position:absolute;top:-40px;right:-40px;width:120px;height:120px;border-radius:50%;background:radial-gradient(circle,rgba(124,58,237,0.15) 0%,transparent 70%)}
+.proj-num{font-family:var(--mono);font-size:10px;color:var(--text3);letter-spacing:2px;margin-bottom:10px}
+.proj-title{font-family:var(--mono);font-size:14px;font-weight:600;color:#fff;margin-bottom:10px;line-height:1.4}
+.proj-desc{font-size:13px;color:#c4b5fd;line-height:1.7;margin-bottom:14px}
+.proj-chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}
+.chip{font-family:var(--mono);font-size:10px;letter-spacing:0.5px;padding:3px 9px;border-radius:2px;background:rgba(168,85,247,0.12);border:1px solid rgba(168,85,247,0.3);color:var(--violet-light)}
+.chip.cyan{background:rgba(34,211,238,0.08);border-color:rgba(34,211,238,0.25);color:var(--cyan)}
+.proj-result{font-family:var(--mono);font-size:11px;color:#34d399;display:flex;align-items:center;gap:6px}
+.proj-result::before{content:'▸'}
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:2.5rem;align-items:start}
+.contact-cards{display:flex;flex-direction:column;gap:12px}
+.c-card{display:flex;align-items:center;gap:14px;background:var(--bg2);border:1px solid var(--border);border-radius:4px;padding:15px 18px;text-decoration:none;transition:border-color 0.2s}
+.c-card:hover{border-color:rgba(124,58,237,0.5)}
+.c-icon{width:36px;height:36px;border-radius:50%;background:rgba(124,58,237,0.15);border:1px solid rgba(124,58,237,0.3);display:flex;align-items:center;justify-content:center;font-size:15px;flex-shrink:0}
+.c-info{display:flex;flex-direction:column}
+.c-lbl{font-family:var(--mono);font-size:10px;color:var(--text3);letter-spacing:1px}
+.c-val{font-size:13px;color:var(--text);margin-top:2px}
+.c-form{display:flex;flex-direction:column;gap:12px}
+.f-lbl{font-family:var(--mono);font-size:10px;color:var(--text3);letter-spacing:1px;margin-bottom:4px;display:block}
+.f-in,.f-ta{width:100%;background:var(--bg2);border:1px solid var(--border);border-radius:3px;padding:10px 14px;font-family:var(--sans);font-size:14px;color:var(--text);outline:none;transition:border-color 0.2s}
+.f-in:focus,.f-ta:focus{border-color:rgba(124,58,237,0.6)}
+.f-ta{min-height:100px;resize:vertical}
+.f-btn{font-family:var(--mono);font-size:12px;letter-spacing:1px;padding:12px;border-radius:3px;background:linear-gradient(135deg,var(--violet),var(--pink));color:#fff;border:none;cursor:pointer;transition:opacity 0.2s}
+.f-btn:hover{opacity:0.85}
+footer{position:relative;z-index:1;padding:2rem 3rem;border-top:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem}
+.f-txt{font-family:var(--mono);font-size:11px;color:var(--text3);letter-spacing:1px}
+.f-dot{color:var(--violet-light)}
+@media(max-width:640px){.about-grid,.contact-grid{grid-template-columns:1fr}.hero,.hero-portal{padding:3rem 1.5rem}section{padding:3rem 1.5rem}nav{padding:0 1.5rem}.hero-portal{display:none}}
+</style>
+</head>
+<body>
+<div class="orb orb1"></div>
+<div class="orb orb2"></div>
+<div class="orb orb3"></div>
+<nav>
+  <span class="nav-brand">sandrine.fanirimaharavo</span>
+  <div class="nav-links">
+    <a href="#about">about</a>
+    <a href="#skills">skills</a>
+    <a href="#projects">projects</a>
+    <a href="#contact">contact</a>
+  </div>
+</nav>
+<section class="hero" id="home" style="border-top:none">
+  <div class="hero-grid"></div>
+  <div class="hero-portal"></div>
+  <div class="hero-content">
+    <div class="hero-eyebrow">CYBERSECURITY SPECIALIST</div>
+    <h1>Sandrine<br><span class="violet">Fanirimaharavo</span></h1>
+    <div class="hero-sub">// M.Sc. Cybersécurité · UQAC · Chicoutimi, QC</div>
+    <p class="hero-desc">Diplômée en cybersécurité, spécialisée en IAM, analyse forensique et sécurité cloud. Je conçois des solutions pour protéger les systèmes d'information contre les menaces modernes.</p>
+    <div class="hero-badges">
+      <span class="badge hot">IAM & GCP</span><span class="badge hot">Forensique</span><span class="badge hot">Pentest</span>
+      <span class="badge">IoT Security</span><span class="badge">OWASP</span><span class="badge">Python · Bash</span><span class="badge">Linux</span>
+    </div>
+    <div class="hero-ctas">
+      <a href="#projects" class="btn-v">▸ &nbsp;Voir mes projets</a>
+      <a href="CV_Sandrine_Canada_v5.docx" download class="btn-o">⬇ &nbsp;Télécharger mon CV</a>
+    </div>
+  </div>
+</section>
+<section id="about">
+  <div class="sec-label">01 / ABOUT</div>
+  <div class="sec-title">À propos de moi</div>
+  <div class="about-grid">
+    <div class="about-text">
+      <p>Diplômée d'une maîtrise en cybersécurité à l'Université du Québec à Chicoutimi, je me spécialise en gestion des identités et accès (IAM), analyse forensique numérique et sécurité cloud sur GCP.</p>
+      <p>Avant mon arrivée au Canada, j'ai travaillé comme administratrice systèmes et réseaux au Ministère de l'Économie et des Finances à Madagascar, gérant des environnements Windows/Linux dans un contexte gouvernemental multi-sites.</p>
+      <p>Mes projets couvrent un large spectre : sécurité cloud, tests d'intrusion, forensique, sécurité IoT et développement d'outils sécurisés.</p>
+    </div>
+    <div class="about-stats">
+      <div class="stat"><span class="stat-k">Formation</span><span class="stat-v">M.Sc. Cybersécurité</span></div>
+      <div class="stat"><span class="stat-k">Institution</span><span class="stat-v">UQAC · 2024–2026</span></div>
+      <div class="stat"><span class="stat-k">Localisation</span><span class="stat-v">Chicoutimi, QC</span></div>
+      <div class="stat"><span class="stat-k">Projets réalisés</span><span class="stat-v">5 projets</span></div>
+      <div class="stat"><span class="stat-k">Langues</span><span class="stat-v">FR · EN · MG</span></div>
+      <div class="stat"><span class="stat-k">Disponibilité</span><span class="stat-v green">Ouverte aux offres</span></div>
+    </div>
+  </div>
+</section>
+<section id="skills">
+  <div class="sec-label">02 / SKILLS</div>
+  <div class="sec-title">Compétences techniques</div>
+  <div class="skills-grid">
+    <div class="sk-card"><div class="sk-icon">🛡️</div><div class="sk-name">IAM & Cloud Security</div><div class="sk-tags"><span class="sk-tag">GCP</span><span class="sk-tag">gcloud CLI</span><span class="sk-tag">Prisma Cloud</span><span class="sk-tag">MS Entra</span><span class="sk-tag">AWS IAM</span><span class="sk-tag">CIEM</span></div></div>
+    <div class="sk-card"><div class="sk-icon">🔬</div><div class="sk-name">Forensique Numérique</div><div class="sk-tags"><span class="sk-tag">Autopsy</span><span class="sk-tag">Sleuthkit</span><span class="sk-tag">Wireshark</span><span class="sk-tag">CTF</span><span class="sk-tag">SHA-256</span></div></div>
+    <div class="sk-card"><div class="sk-icon">⚡</div><div class="sk-name">Tests d'Intrusion</div><div class="sk-tags"><span class="sk-tag">OWASP ZAP</span><span class="sk-tag">Burp Suite</span><span class="sk-tag">Metasploit</span><span class="sk-tag">OWASP Top 10</span></div></div>
+    <div class="sk-card"><div class="sk-icon">📡</div><div class="sk-name">IoT & Mobile</div><div class="sk-tags"><span class="sk-tag">AhMyth</span><span class="sk-tag">APK Analysis</span><span class="sk-tag">Firmware</span><span class="sk-tag">Android RAT</span></div></div>
+    <div class="sk-card"><div class="sk-icon">🖥️</div><div class="sk-name">Systèmes & Réseaux</div><div class="sk-tags"><span class="sk-tag">Linux</span><span class="sk-tag">Windows Server</span><span class="sk-tag">TCP/IP</span><span class="sk-tag">Asterisk</span><span class="sk-tag">Ansible</span></div></div>
+    <div class="sk-card"><div class="sk-icon">💻</div><div class="sk-name">Développement</div><div class="sk-tags"><span class="sk-tag">Python</span><span class="sk-tag">Bash</span><span class="sk-tag">Django</span><span class="sk-tag">Git</span><span class="sk-tag">LaTeX</span></div></div>
+  </div>
+</section>
+<section id="projects">
+  <div class="sec-label">03 / PROJECTS</div>
+  <div class="sec-title">Projets académiques</div>
+  <div class="proj-grid">
+    <div class="proj-card"><div class="proj-glow"></div><div class="proj-num">PROJECT_01</div><div class="proj-title">IAM Conflict Detection — GCP</div><div class="proj-desc">Système de détection de chevauchements de politiques IAM sur GCP avec tableau de bord et corrections automatisées.</div><div class="proj-chips"><span class="chip">GCP</span><span class="chip">Python</span><span class="chip">Bash</span><span class="chip cyan">CIEM</span><span class="chip">LaTeX</span></div><div class="proj-result">3 alertes critiques détectées et corrigées</div></div>
+    <div class="proj-card"><div class="proj-glow"></div><div class="proj-num">PROJECT_02</div><div class="proj-title">Digital Forensics Lab</div><div class="proj-desc">Investigation forensique d'images disques, CTF Ricardeau (réseau + disque), exploitation Buffer Overflow sur ARM et x86.</div><div class="proj-chips"><span class="chip">Autopsy</span><span class="chip">Sleuthkit</span><span class="chip cyan">Wireshark</span><span class="chip">CTF</span></div><div class="proj-result">Preuves numériques extraites + rapport d'investigation</div></div>
+    <div class="proj-card"><div class="proj-glow"></div><div class="proj-num">PROJECT_03</div><div class="proj-title">IoT Attack Simulation</div><div class="proj-desc">Chaîne d'attaque IoT complète : compromission APK via AhMyth, exfiltration de données, analyse du trafic malveillant.</div><div class="proj-chips"><span class="chip">AhMyth</span><span class="chip cyan">Wireshark</span><span class="chip">APK</span><span class="chip">Android</span></div><div class="proj-result">Rapport de contre-mesures documenté</div></div>
+    <div class="proj-card"><div class="proj-glow"></div><div class="proj-num">PROJECT_04</div><div class="proj-title">Web Pentest — OWASP Juice Shop</div><div class="proj-desc">Tests d'intrusion web : SQL injection, XSS, CSRF, mauvaise configuration d'authentification avec rapport CVSS.</div><div class="proj-chips"><span class="chip">OWASP ZAP</span><span class="chip">Burp Suite</span><span class="chip cyan">CVSS</span><span class="chip">Top 10</span></div><div class="proj-result">Rapport pentest avec classification CVSS</div></div>
+    <div class="proj-card"><div class="proj-glow"></div><div class="proj-num">PROJECT_05</div><div class="proj-title">Secure Password Manager</div><div class="proj-desc">Application web de gestion de mots de passe avec authentification sécurisée, stockage chiffré et conformité OWASP.</div><div class="proj-chips"><span class="chip">Django</span><span class="chip">Python</span><span class="chip cyan">bcrypt</span><span class="chip">CSRF</span></div><div class="proj-result">Application déployée et sécurisée OWASP</div></div>
+  </div>
+</section>
+<section id="contact">
+  <div class="sec-label">04 / CONTACT</div>
+  <div class="sec-title">Me contacter</div>
+  <div class="contact-grid">
+    <div class="contact-cards">
+      <a class="c-card" href="mailto:sandrine.angelinah@gmail.com"><div class="c-icon">✉</div><div class="c-info"><span class="c-lbl">EMAIL</span><span class="c-val">sandrine.angelinah@gmail.com</span></div></a>
+      <a class="c-card" href="https://www.linkedin.com/in/tahina-sandrine-fanirimaharavo" target="_blank"><div class="c-icon" style="font-family:var(--mono);font-size:12px">in</div><div class="c-info"><span class="c-lbl">LINKEDIN</span><span class="c-val">Tahina Sandrine Fanirimaharavo</span></div></a>
+      <div class="c-card" style="cursor:default"><div class="c-icon">📍</div><div class="c-info"><span class="c-lbl">LOCALISATION</span><span class="c-val">Chicoutimi, QC, Canada</span></div></div>
+      <div class="c-card" style="cursor:default"><div class="c-icon" style="font-size:13px">✓</div><div class="c-info"><span class="c-lbl">DISPONIBILITÉ</span><span class="c-val" style="color:#34d399">Ouverte aux opportunités</span></div></div>
+    </div>
+    <div class="c-form">
+      <div><label class="f-lbl">NOM</label><input type="text" class="f-in" placeholder="Votre nom"></div>
+      <div><label class="f-lbl">EMAIL</label><input type="email" class="f-in" placeholder="votre@email.com"></div>
+      <div><label class="f-lbl">MESSAGE</label><textarea class="f-ta" placeholder="Décrivez le poste ou votre message..."></textarea></div>
+      <button class="f-btn">▸ &nbsp;ENVOYER LE MESSAGE</button>
+    </div>
+  </div>
+</section>
+<footer>
+  <span class="f-txt">© 2026 <span class="f-dot">·</span> Sandrine Fanirimaharavo <span class="f-dot">·</span> Chicoutimi, QC</span>
+  <span class="f-txt">M.Sc. Cybersécurité <span class="f-dot">·</span> UQAC</span>
+</footer>
+</body>
+</html>
